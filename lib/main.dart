@@ -1,4 +1,4 @@
-import 'dart:io';colorify
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
@@ -10,19 +10,19 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
 
-void main() => runApp(const ColorFilterApp());
+void main() => runApp(const ColorifyApp());
 
-class ColorFilterApp extends StatelessWidget {
-  const ColorFilterApp({super.key});
+class ColorifyApp extends StatelessWidget {
+  const ColorifyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'فلتر الألوان',
+      title: 'لوّن',
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.deepPurple,
+        colorSchemeSeed: const Color(0xFF4B2FBF),
         brightness: Brightness.dark,
       ),
       builder: (context, child) =>
@@ -178,7 +178,7 @@ class _EditorPageState extends State<EditorPage> {
 
       await Gal.putImageBytes(
         bytes,
-        name: 'filtered_${DateTime.now().millisecondsSinceEpoch}.png',
+        name: 'colorify_${DateTime.now().millisecondsSinceEpoch}.png',
       );
       _toast('تم حفظ الصورة في المعرض ✅');
     } catch (e) {
@@ -201,7 +201,7 @@ class _EditorPageState extends State<EditorPage> {
 
     final dir = await getTemporaryDirectory();
     final outPath =
-        '${dir.path}/filtered_${DateTime.now().millisecondsSinceEpoch}.mp4';
+        '${dir.path}/colorify_${DateTime.now().millisecondsSinceEpoch}.mp4';
     final totalMs = controller.value.duration.inMilliseconds;
 
     final c = _contrast.toStringAsFixed(2);
@@ -315,7 +315,7 @@ class _EditorPageState extends State<EditorPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('فلتر الألوان'),
+        title: const Text('لوّن'),
         actions: [
           IconButton(
             tooltip: 'إعادة ضبط',
